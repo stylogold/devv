@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+    body { width: 35em; margin: 0 auto; font-family: Tahoma, Verdana, Arial, sans-serif; color: #000; line-height: 1.2; }
+    h1 { font-weight: bold; margin-bottom: 0.2em; font-size: 2em; }
+    p { margin: 0.8em 0; }
+    a { color: #0000ee; text-decoration: underline; }
+    
+    .nav-container { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .t-label {
+        cursor: pointer;
+        color: #eee; 
+        font-size: 10px;
+        font-family: monospace;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        padding: 2px;
+    }
+
+    .t-content {
+        display: none;
+        width: 35em;
+        margin-top: 15px;
+        border-top: 1px solid #f4f4f4;
+        padding-top: 10px;
+    }
+
+    .step { margin-bottom: 20px; border-left: 2px solid #eee; padding-left: 12px; }
+    h2 { font-size: 1.1em; margin: 10px 0; font-weight: bold; }
+    h3 { font-size: 13px; margin: 0 0 5px 0; color: #333; }
+    
+    .code-comment {
+        font-size: 10px;
+        color: #888;
+        margin-bottom: 2px;
+        font-style: italic;
+        display: none;
+    }
+
+    .code-box {
+        background: #f9f9f9; border: 1px solid #e0e0e0; padding: 8px 10px;
+        position: relative; font-family: "Consolas", "Monaco", monospace;
+        font-size: 12px; white-space: pre-wrap; color: #111;
+        margin-top: 5px;
+    }
+    
+    .copy-btn {
+        position: absolute; top: 4px; right: 4px; background: #fff;
+        border: 1px solid #ccc; padding: 1px 6px; font-size: 9px;
+        cursor: pointer; border-radius: 1px;
+    }
+    .info-box { font-size: 11px; color: #666; margin-top: 4px; margin-bottom: 8px; display: block;}
+
+    .exec-step { 
+        background: transparent; 
+        border: 1px solid #eeeeee;
+        border-left: 3px solid #cccccc; 
+        padding: 6px 10px; 
+        margin: 5px 0 0 0; 
+        font-size: 10px; 
+        color: #444444; 
+        border-radius: 2px 4px 4px 2px;
+        line-height: 1.4;
+    }
+    .exec-step > strong { color: #333333; font-size: 10px; text-transform: uppercase; display: block; margin-bottom: 3px;}
+    .exec-step ul, .exec-step ol { margin: 6px 0 0 20px; padding: 0; color: #444444; }
+    .exec-step li { margin-bottom: 5px; }
+    .exec-step li b, .exec-step li strong { color: #222222; }
+    .exec-step code { background: #f9f9f9; padding: 1px 4px; border-radius: 3px; color: #111111; font-family: "Consolas", "Monaco", monospace; font-size: 9.5px; border: 1px solid #eeeeee; }
+
+    .prereq-box {
+        background: #fdfdfd;
+        border: 1px solid #eaeaea;
+        border-left: 3px solid #999;
+        padding: 10px 12px;
+        margin: 5px 0 20px 0;
+        font-size: 11px;
+        color: #555;
+    }
+    .prereq-box strong { font-size: 11px; color: #333; margin-bottom: 6px; display: inline-block; text-transform: uppercase; letter-spacing: 0.5px; }
+    .prereq-box .prereq-cmd {
+        background: #f4f4f4; border: 1px solid #e0e0e0; padding: 6px 8px; margin-top: 6px;
+        border-radius: 2px; font-family: "Consolas", "Monaco", monospace; font-size: 10.5px; color: #111;
+        display: block; white-space: pre-wrap;
+    }
+    .placeholder-warn { color: #d32f2f; font-weight: bold; margin-right: 4px; font-size: 9.5px; }
+</style>
+</head>
+<body>
+    <h1>Welcome to nginx!</h1>
+    <p>If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
+    <p>For online documentation and support please refer to <a href="http://nginx.org/">nginx.org</a>.<br/>
+    Commercial support is available at <a href="http://nginx.com/">nginx.com</a>.</p>
+    <p><em>Thank you for using nginx.</em></p>
+
+    <div class="nav-container">
+        <span class="t-label" onclick="toggleTab('c1')">&lt;t1&gt;</span>
+        <span class="t-label" onclick="toggleTab('c2')">&lt;t2&gt;</span>
+        <span class="t-label" onclick="toggleTab('c3')">&lt;t3&gt;</span>
+        <span class="t-label" onclick="toggleTab('c4')">&lt;t4&gt;</span>
+        <span class="t-label" onclick="toggleTab('c5')">&lt;t5&gt;</span>
+        <span class="t-label" onclick="toggleTab('c6')">&lt;t6&gt;</span>
+        <span class="t-label" onclick="toggleTab('c7')">&lt;t7&gt;</span>
+        <span class="t-label" onclick="toggleTab('c8')">&lt;t8&gt;</span>
+        <span class="t-label" onclick="toggleTab('c9')">&lt;t9&gt;</span>
+        <span class="t-label" onclick="toggleTab('c10')">&lt;t10&gt;</span>
+
+        <div id="c1" class="t-content">
+            <h2>Q 01: Git Operations & PR</h2>
+            
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Ensure you are in a clean workspace directory before proceeding. This specific question natively contains the git init operation in step 1.
+            </div>
+
+            <div class="step">
+                <h3>Step 1 – Initialise repo & first commit</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Run the code block below in your terminal to initialize the repository and make the first commit.</div>
+                <div class="code-box" id="c1s1">git init myproject
+cd myproject
+echo "# My DevOps Project" > README.md
+git add README.md
+git commit -m "Initial commit: add README"
+<button class="copy-btn" onclick="copyCode('c1s1')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Step 2 – Create a feature branch & make changes</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Run the code block below to checkout a feature branch and commit the new file.</div>
+                <div class="code-box" id="c1s2">git checkout -b feature/hello
+echo "Hello from feature branch" > hello.txt
+git add hello.txt
+git commit -m "feat: add hello.txt"
+<button class="copy-btn" onclick="copyCode('c1s2')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Step 3 – Push to GitHub & open Pull Request</h3>
+                <div class="exec-step"><strong>GITHUB & TERMINAL:</strong> Go to github.com and create a new empty repository. Then, run the code block below in your terminal. <br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> with your GitHub username. After pushing, go to your GitHub repo and click "Compare & pull request".</div>
+                <div class="code-box" id="c1s3">git remote add origin https://github.com/&lt;username&gt;/myproject.git
+git push -u origin feature/hello
+<button class="copy-btn" onclick="copyCode('c1s3')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Step 4 – Merge & push main</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Run the code block below to safely merge the branch locally and push it to main.</div>
+                <div class="code-box" id="c1s4">git checkout main
+git merge feature/hello
+git push origin main
+git log --oneline --graph
+<button class="copy-btn" onclick="copyCode('c1s4')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c2" class="t-content">
+            <h2>Q 02: Dockerise Flask + Hub</h2>
+            
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Initialize a clean workspace folder to exclusively house your Docker and Python scripts.
+                <div class="prereq-cmd">mkdir flask_docker && cd flask_docker</div>
+            </div>
+
+            <div class="step">
+                <h3>app.py</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Create a new file named <code>app.py</code> and paste the Python Flask script below inside.</div>
+                <div class="code-box" id="c2s1">from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello from Dockerised Flask!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+<button class="copy-btn" onclick="copyCode('c2s1')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>requirements.txt</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Create a file correctly named <code>requirements.txt</code> containing the necessary dependency block below.</div>
+                <div class="code-box" id="c2s2">flask
+<button class="copy-btn" onclick="copyCode('c2s2')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Dockerfile</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Create a file named exactly <code>Dockerfile</code> (no extension) and insert the build instructions below.</div>
+                <div class="code-box" id="c2s3">FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]
+<button class="copy-btn" onclick="copyCode('c2s3')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Build, run & push to Docker Hub</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Execute the commands below sequentially:
+                <ol>
+                    <li><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;dockerhub-username&gt;</code> with your Docker Hub ID in the commands below.</li>
+                    <li>Run the <code>docker build</code> and <code>docker run</code> sequences natively. Verify the server formally boots perfectly securely on http://localhost:5000 locally.</li>
+                    <li>Operate <code>docker login</code>. Supply literal Docker ID appropriately. The password field must map to a custom Docker Access Token (hub.docker.com -> Account Settings -> Security -> New Access Token).</li>
+                    <li>Run the final <code>docker push</code> string directly to systematically push locally compiled image environments accurately up globally securely.</li>
+                </ol>
+                </div>
+                <div class="code-box" id="c2s4">docker build -t &lt;dockerhub-username&gt;/flask-app:latest .
+docker run -d -p 5000:5000 &lt;dockerhub-username&gt;/flask-app:latest
+docker login
+docker push &lt;dockerhub-username&gt;/flask-app:latest
+<button class="copy-btn" onclick="copyCode('c2s4')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c3" class="t-content">
+            <h2>Q 03: Monolithic Application Model</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Initialize a clean workspace folder for your Python monolithic application.
+                <div class="prereq-cmd">mkdir monolithic && cd monolithic</div>
+            </div>
+
+            <div class="info-box">A monolithic app bundles all features including UI, business logic, and data into a single deployable unit. Below is a Student CRUD REST API in Flask.</div>
+            <div class="step">
+                <h3>app.py – Complete monolithic app</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Add this entire Python logic sequence into a file strictly named <code>app.py</code>.</div>
+                <div class="code-box" id="c3s1">from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+students = {}
+next_id = 1
+
+@app.route('/students', methods=['GET'])
+def get_students():
+    return jsonify(list(students.values()))
+
+@app.route('/students', methods=['POST'])
+def add_student():
+    global next_id
+    data = request.get_json()
+    student = {'id': next_id, 'name': data['name'], 'roll': data['roll']}
+    students[next_id] = student
+    next_id += 1
+    return jsonify(student), 201
+
+@app.route('/students/&lt;int:sid&gt;', methods=['DELETE'])
+def delete_student(sid):
+    students.pop(sid, None)
+    return jsonify({'msg': 'Deleted'})
+
+if __name__ == '__main__':
+    app.run(debug=True)
+<button class="copy-btn" onclick="copyCode('c3s1')">Copy</button></div>
+            </div>
+            <div class="step">
+                <h3>Run & test with curl</h3>
+                <div class="exec-step"><strong>TERMINALS:</strong> In Terminal 1, run the top two lines to start the server (leave the script running). Open a second terminal window completely and run the bottom two curl queries sequentially to trigger the API logic.</div>
+                <div class="code-box" id="c3s2">pip install flask
+python app.py
+
+curl -X POST http://localhost:5000/students \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alice","roll":"CS001"}'
+
+curl http://localhost:5000/students
+<button class="copy-btn" onclick="copyCode('c3s2')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c4" class="t-content">
+            <h2>Q 04: CI Pipeline (GitHub Actions)</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Create a folder, initialize git, and link a remote GitHub repository to adequately permit GitHub Actions triggers.<br>
+                <span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> and <code>&lt;repo&gt;</code> with your GitHub details.
+                <div class="prereq-cmd">mkdir ci_pipeline && cd ci_pipeline
+git init
+git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git</div>
+            </div>
+
+            <div class="step">
+                <h3>Step 1 – Add secrets to GitHub repo</h3>
+                <div class="exec-step"><strong>GITHUB SETTINGS:</strong> Apply the secure Docker keys to your GitHub repository by following these exact sequential steps:
+                <ol>
+                    <li>Log into hub.docker.com. Navigate to Account Settings > Security > New Access Token. Type "GitHub Actions" as the name, generate it, and closely copy the exact token string. Set it aside temporarily.</li>
+                    <li>Open your target GitHub repository at github.com. Go to Settings > Secrets and variables > Actions.</li>
+                    <li>Click the green "New repository secret" button.</li>
+                    <li>In the Name field, type <code>DOCKER_USERNAME</code>. In the Secret field, securely paste your standard Docker Hub username. Click Add secret.</li>
+                    <li>Click the "New repository secret" button again. In the Name field, type <code>DOCKER_PASSWORD</code>. In the Secret field, strictly paste the Docker Access Token you generated in step 1. Click Add secret.</li>
+                </ol>
+                </div>
+            </div>
+            <div class="step">
+                <h3>.github/workflows/docker-publish.yml</h3>
+                <div class="exec-step"><strong>EDITOR & TERMINAL:</strong> Create the physical directory path <code>.github/workflows/</code> and store the file <code>docker-publish.yml</code> containing the configuration below. Execute standard git commit commands sequentially in terminal to effectively push this payload to GitHub main.</div>
+                <div class="code-box" id="c4s1">name: Build and Push Docker Image
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build Docker image
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/python-app:latest .
+
+      - name: Push to Docker Hub
+        run: docker push ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+<button class="copy-btn" onclick="copyCode('c4s1')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c5" class="t-content">
+            <h2>Q 05: Jenkins Automation</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Ensure Docker Desktop is running locally. You will critically need a linked GitHub repository to safely house the deployment pipeline script. <br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> and <code>&lt;repo&gt;</code> with your GitHub details.
+                <div class="prereq-cmd">mkdir jenkins && cd jenkins
+git init
+git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git</div>
+            </div>
+
+            <div class="info-box">Jenkins runs inside Docker natively. The Docker socket is mounted so Jenkins can build and push images directly.</div>
+            
+            <div class="step">
+                <h3>Step 1 – Start Jenkins container</h3>
+                <div class="exec-step"><strong>TERMINAL & BROWSER:</strong> Follow these precise authentication tracking steps:
+                <ol>
+                    <li>Run the code block strictly below in your terminal. This natively starts Jenkins and maps the necessary authorization volumes.</li>
+                    <li>Look at the final command execution output (`docker exec jenkins cat ...`). It securely prints your initial administrator password directly into your terminal screen. Highlight and copy this exact string.</li>
+                    <li>Open a new web browser tab pointing to <code>http://localhost:8080</code>.</li>
+                    <li>Paste the copied password string into the unlock field manually to gain access.</li>
+                    <li>Click "Install suggested plugins". Setup a quick admin account when prompted. Then go to Manage Jenkins > Plugins > Available plugins, map a search for "Docker Pipeline", check its box, and click install.</li>
+                </ol>
+                </div>
+                <div class="code-box" id="c5s1">docker volume create jenkins-data
+
+docker run -d \
+  --name jenkins \
+  -p 8080:8080 -p 50000:50000 \
+  -v jenkins-data:/var/jenkins_home \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  jenkins/jenkins:lts
+
+docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+<button class="copy-btn" onclick="copyCode('c5s1')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 2 – Install Docker CLI inside Jenkins container</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Execute the block strictly to inject Docker CLI capabilities natively inside the running Jenkins instance.</div>
+                <div class="code-box" id="c5s2">docker exec -u root jenkins bash -c \
+  "apt-get update && apt-get install -y docker.io"
+<button class="copy-btn" onclick="copyCode('c5s2')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 3 – Jenkinsfile (place in root of GitHub repo)</h3>
+                <div class="exec-step"><strong>EDITOR & TERMINAL:</strong> Create a file named <code>Jenkinsfile</code> at the root of your repository with the code below. <br>
+                <span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;your-dockerhub-username&gt;</code> with your Docker ID, and <code>&lt;username&gt;/&lt;repo&gt;</code> with your GitHub repo details before saving. Commit and push dynamically.</div>
+                <div class="code-box" id="c5s3">pipeline {
+    agent any
+    environment {
+        IMAGE_NAME      = "myapp"
+        DOCKER_HUB_USER = "&lt;your-dockerhub-username&gt;"
+    }
+    stages {
+        stage('Clone') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/&lt;username&gt;/&lt;repo&gt;.git'
+            }
+        }
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t $DOCKER_HUB_USER/$IMAGE_NAME:latest .'
+            }
+        }
+        stage('Push to Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                      echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
+                      docker push $DOCKER_HUB_USER/$IMAGE_NAME:latest
+                    '''
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'docker run -d -p 5000:5000 $DOCKER_HUB_USER/$IMAGE_NAME:latest'
+            }
+        }
+    }
+}
+<button class="copy-btn" onclick="copyCode('c5s3')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 4 – Jenkins pipeline setup</h3>
+                <div class="exec-step"><strong>JENKINS UI:</strong> Configure credentials and establish pipeline bindings via these steps:
+                <ol>
+                    <li>On the Jenkins dashboard, navigate securely to Manage Jenkins > Credentials > System > Global credentials > Add Credentials.</li>
+                    <li>Under Kind, select explicitly "Username with password".</li>
+                    <li>Type your standard Docker Hub ID into Username. For Password, supply a Docker Access Token generated natively from Docker Hub (Account Settings > Security > New Access Token).</li>
+                    <li><strong>CRITICAL STEP:</strong> In the ID box, type exactly <code>dockerhub-creds</code>. Click Create.</li>
+                    <li>Navigate back to the dashboard, hit New Item, type a project name, select Pipeline, and hit OK.</li>
+                    <li>Scroll down to the Pipeline section heading. Switch the Definition to "Pipeline script from SCM". Change the SCM dropdown to Git.</li>
+                    <li>Paste your GitHub repository generic HTTPS URL directly into the Repository URL field. Save settings, then click "Build Now".</li>
+                </ol>
+                </div>
+            </div>
+        </div>
+
+        <div id="c6" class="t-content">
+            <h2>Q 06: Kubernetes Operations</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Ensure Minikube or Docker Desktop Kubernetes proxy is turned on inherently before manipulating pod components sequentially.
+                <div class="prereq-cmd">minikube start
+mkdir k8s && cd k8s</div>
+            </div>
+
+            <div class="step">
+                <h3>Step 1 – Create a deployment</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Run the sequence below smoothly to natively create and inspect deployment pods in Kubernetes. Note down the generated pod name printed on your screen.</div>
+                <div class="code-box" id="c6s1">kubectl create deployment myapp --image=nginx:latest
+kubectl get deployments
+kubectl get pods
+<button class="copy-btn" onclick="copyCode('c6s1')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 2 – Scale the deployment</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Trigger the scale directives dynamically via the command list precisely below.</div>
+                <div class="code-box" id="c6s2">kubectl scale deployment myapp --replicas=3
+kubectl get pods
+
+kubectl scale deployment myapp --replicas=1
+<button class="copy-btn" onclick="copyCode('c6s2')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 3 – Expose, inspect & clean up</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Output and securely destroy components manually leveraging the script block. <br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;pod-name&gt;</code> in the commands below with the specific pod name string shown in your terminal from Step 1.</div>
+                <div class="code-box" id="c6s3">kubectl expose deployment myapp --port=80 --type=NodePort
+kubectl get services
+kubectl describe pod &lt;pod-name&gt;
+kubectl logs &lt;pod-name&gt;
+
+kubectl delete deployment myapp
+kubectl delete service myapp
+<button class="copy-btn" onclick="copyCode('c6s3')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 4 – Using a YAML manifest (deployment.yaml)</h3>
+                <div class="exec-step"><strong>EDITOR & TERMINAL:</strong> Copy the top configuration format completely into a file strictly named <code>deployment.yaml</code>. Use your terminal cleanly to trigger the <code>kubectl apply</code> commands located in the secondary block below it.</div>
+                <div class="code-box" id="c6s4">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+<button class="copy-btn" onclick="copyCode('c6s4')">Copy</button></div>
+                <div class="code-box" id="c6s5" style="margin-top: 10px;">kubectl apply -f deployment.yaml
+kubectl get all
+<button class="copy-btn" onclick="copyCode('c6s5')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c7" class="t-content">
+            <h2>Q 07: Actions Auto Push</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Create a folder, logically initialize git natively, and link a remote GitHub repository to safely push your architecture format into. Ensure Docker Action secrets (DOCKER_USERNAME and DOCKER_PASSWORD) are completely mapped securely per the exact steps in Q4 prior to execution.<br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> and <code>&lt;repo&gt;</code> with your actual GitHub details.
+                <div class="prereq-cmd">mkdir auto_push && cd auto_push
+git init
+git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git</div>
+            </div>
+
+            <div class="info-box">This configuration utilizes the official docker/build-push-action natively for best-practice multi-platform builds leveraging Docker Buildx structures.</div>
+            <div class="step">
+                <h3>.github/workflows/build-push.yml</h3>
+                <div class="exec-step"><strong>EDITOR & TERMINAL:</strong> Structure and save the configuration strictly mapping to <code>.github/workflows/build-push.yml</code>. Use terminal smoothly to apply standard Git add, commit, and push operations locally. Open GitHub UI and inspect Actions tab execution runtime.</div>
+                <div class="code-box" id="c7s1">name: Docker Build & Push
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+<button class="copy-btn" onclick="copyCode('c7s1')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c8" class="t-content">
+            <h2>Q 08: Flask Containerisation (Local)</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Initialize a clean workspace framework sequentially to avoid structural path clutter containing solely your Docker build sequence logic.
+                <div class="prereq-cmd">mkdir flask_local && cd flask_local</div>
+            </div>
+
+            <div class="info-box">This exercise formally focuses distinctly on component containerisation logic — natively disregarding pushes to remote Docker Hub infrastructure natively.</div>
+            <div class="step">
+                <h3>app.py</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Save the code component strictly under target format <code>app.py</code> inside the isolated directory sequentially.</div>
+                <div class="code-box" id="c8s1">from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return "&lt;h1&gt;Flask app running in Docker!&lt;/h1&gt;"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+<button class="copy-btn" onclick="copyCode('c8s1')">Copy</button></div>
+            </div>
+            
+            <div class="step">
+                <h3>Dockerfile</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Build logical <code>Dockerfile</code> natively mapping exactly to block configuration. Construct a separate basic file specifically named <code>requirements.txt</code> containing the payload string <code>flask</code> securely within identical boundary.</div>
+                <div class="code-box" id="c8s2">FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]
+<button class="copy-btn" onclick="copyCode('c8s2')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Build & run</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Process tracking triggers securely in the terminal precisely. Check expected operational runtime locally by navigating manually into <code>http://localhost:5000</code> in a web browser dynamically.</div>
+                <div class="code-box" id="c8s3">docker build -t flask-container .
+docker run -d -p 5000:5000 --name myflask flask-container
+docker ps
+# Visit http://localhost:5000
+<button class="copy-btn" onclick="copyCode('c8s3')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c9" class="t-content">
+            <h2>Q 09: Clone Modify Push</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Map completely to a safe directory logically in your terminal. Have your GitHub repository URL securely generated and actively ready specifically.
+            </div>
+
+            <div class="step">
+                <h3>Step 1 – Clone</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Run exactly the code sequences natively substituting specific markers cleanly. <br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> and <code>&lt;repo-name&gt;</code> with the target GitHub repository details.</div>
+                <div class="code-box" id="c9s1">git clone https://github.com/&lt;username&gt;/&lt;repo-name&gt;.git
+cd &lt;repo-name&gt;
+<button class="copy-btn" onclick="copyCode('c9s1')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 2 – Modify a file</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Directly stream format payloads into target files leveraging shell configuration logically below.</div>
+                <div class="code-box" id="c9s2">echo "Updated content" >> README.md
+cat README.md
+git diff
+<button class="copy-btn" onclick="copyCode('c9s2')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>Step 3 – Commit & push</h3>
+                <div class="exec-step"><strong>TERMINAL:</strong> Dispatch changes safely back into standard cloud configuration manually running the code below globally. Observe output changes visually over standard mapped repository browser format.</div>
+                <div class="code-box" id="c9s3">git add README.md
+git commit -m "docs: update README with new content"
+git push origin main
+git log --oneline -3
+<button class="copy-btn" onclick="copyCode('c9s3')">Copy</button></div>
+            </div>
+        </div>
+
+        <div id="c10" class="t-content">
+            <h2>Q 10: Actions Build & Test</h2>
+
+            <div class="prereq-box">
+                <strong>PREREQUISITES:</strong>
+                Create a mapped schema directory logically, initialize git sequences formally, and natively connect standard instances strictly permitting clean Action executions remotely.<br><span class="placeholder-warn">PLACEHOLDERS REQUIRED:</span> Replace <code>&lt;username&gt;</code> and <code>&lt;repo&gt;</code> with your actual GitHub details.
+                <div class="prereq-cmd">mkdir actions_test && cd actions_test
+git init
+git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git</div>
+            </div>
+
+            <div class="step">
+                <h3>app.py</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Validate testing boundaries globally within standard file specifically designated <code>app.py</code> natively globally.</div>
+                <div class="code-box" id="c10s1">def add(a, b):
+    return a + b
+
+def greet(name):
+    return f"Hello, {name}!"
+<button class="copy-btn" onclick="copyCode('c10s1')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>test_app.py</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Define standard local checking assertions systematically within logic mapped to securely isolated <code>test_app.py</code> globally.</div>
+                <div class="code-box" id="c10s2">from app import add, greet
+
+def test_add():
+    assert add(2, 3) == 5
+
+def test_greet():
+    assert greet("World") == "Hello, World!"
+<button class="copy-btn" onclick="copyCode('c10s2')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>requirements.txt</h3>
+                <div class="exec-step"><strong>EDITOR:</strong> Pass testing dependencies securely formally written structurally inside specifically named <code>requirements.txt</code> limits.</div>
+                <div class="code-box" id="c10s3">pytest
+<button class="copy-btn" onclick="copyCode('c10s3')">Copy</button></div>
+            </div>
+
+            <div class="step">
+                <h3>.github/workflows/python-test.yml</h3>
+                <div class="exec-step"><strong>EDITOR & TERMINAL:</strong> Commit triggers identically within exact structural limits mapping precisely to <code>.github/workflows/python-test.yml</code> locally. Utilize typical bash git instructions dynamically to upload the structural commit block into main repository visually following logic directly in Actions tracking UI remote tab accurately.</div>
+                <div class="code-box" id="c10s4">name: Python Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest test_app.py -v
+<button class="copy-btn" onclick="copyCode('c10s4')">Copy</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTab(id) {
+            const content = document.getElementById(id);
+            const isVisible = content.style.display === 'block';
+            document.querySelectorAll('.t-content').forEach(el => el.style.display = 'none');
+            if (!isVisible) content.style.display = 'block';
+        }
+
+        function copyCode(id) {
+            const div = document.getElementById(id);
+            const text = div.innerText.replace('Copy', '').replace('Copied!', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = div.querySelector('.copy-btn');
+                btn.innerText = 'Copied!';
+                setTimeout(() => { btn.innerText = 'Copy'; }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
